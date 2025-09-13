@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellnessHub - Student Mental Health & Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 50%, rgba(255, 154, 158, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.15"/><circle cx="10" cy="60" r="0.8" fill="white" opacity="0.12"/><circle cx="90" cy="40" r="0.6" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating {
+            animation: float 8s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        
+        .floating-delayed {
+            animation: float 8s ease-in-out infinite;
+            animation-delay: -4s;
+            filter: blur(1px);
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.6;
+            }
+            33% { 
+                transform: translateY(-30px) rotate(120deg);
+                opacity: 0.8;
+            }
+            66% { 
+                transform: translateY(-15px) rotate(240deg);
+                opacity: 0.4;
+            }
+        }
+        
+        .pulse-slow {
+            animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes fadeIn {
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 20px;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .breathing-circle {
+            animation: breathe 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+        
+        @keyframes breathe {
+            0%, 100% { 
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            }
+            50% { 
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+            }
+        }
+        
+        .wave {
+            animation: wave 3s ease-in-out infinite;
+            transform-origin: 70% 70%;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(25deg); }
+            75% { transform: rotate(-25deg); }
+        }
+        
+        .smooth-corners {
+            border-radius: 24px;
+        }
+        
+        .ultra-smooth {
+            border-radius: 32px;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-nav shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-indigo-600">🌱 WellnessHub</div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-indigo-600 px-3 py-2 font-medium transition-colors">Home</a>
+                        <a href="#resources" class="text-gray-700 hover:text-indigo-600 px-3 py-2 font-medium transition-colors">Resources</a>
+                        <a href="#tools" class="text-gray-700 hover:text-indigo-600 px-3 py-2 font-medium transition-colors">Tools</a>
+                        <a href="#support" class="text-gray-700 hover:text-indigo-600 px-3 py-2 font-medium transition-colors">Support</a>
+                        <button class="glass-card text-white px-4 py-2 smooth-corners hover:bg-indigo-700 transition-all glow-effect">Get Help Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="floating absolute top-20 left-10 w-20 h-20 bg-white bg-opacity-20 rounded-full"></div>
+            <div class="floating-delayed absolute top-40 right-20 w-16 h-16 bg-white bg-opacity-15 rounded-full"></div>
+            <div class="floating absolute bottom-32 left-1/4 w-12 h-12 bg-white bg-opacity-25 rounded-full"></div>
+            <div class="floating-delayed absolute bottom-20 right-1/3 w-24 h-24 bg-white bg-opacity-10 rounded-full"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div class="breathing-circle inline-block mb-8">
+                    <div class="text-8xl">🧠</div>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 fade-in">
+                    Your Mental Health
+                    <span class="block text-yellow-300">Matters</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto fade-in">
+                    A safe space for students to find support, resources, and tools for mental wellness. You're not alone in this journey.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                    <button onclick="startWellnessCheck()" class="glass-card text-white px-8 py-4 ultra-smooth text-lg font-semibold hover:bg-yellow-300 hover:text-gray-900 transition-all hover-lift glow-effect">
+                        🌟 Start Wellness Check
+                    </button>
+                    <button onclick="showEmergencyHelp()" class="glass-card text-white px-8 py-4 ultra-smooth text-lg font-semibold hover:bg-red-600 transition-all hover-lift glow-effect">
+                        🚨 Emergency Support
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Mood Tracker -->
+    <section class="py-16 bg-gradient-to-br from-white/80 to-blue-50/60 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">How are you feeling today?</h2>
+                <p class="text-gray-600">Track your mood to better understand your mental health patterns</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="moodTracker">
+                <button onclick="selectMood('amazing', '🤩')" class="mood-btn glass-card p-6 smooth-corners border border-white/30 hover:border-green-400/50 transition-all hover-lift text-center glow-effect">
+                    <div class="text-4xl mb-2">🤩</div>
+                    <div class="font-medium">Amazing</div>
+                </button>
+                <button onclick="selectMood('good', '😊')" class="mood-btn glass-card p-6 smooth-corners border border-white/30 hover:border-blue-400/50 transition-all hover-lift text-center glow-effect">
+                    <div class="text-4xl mb-2">😊</div>
+                    <div class="font-medium">Good</div>
+                </button>
+                <button onclick="selectMood('okay', '😐')" class="mood-btn glass-card p-6 smooth-corners border border-white/30 hover:border-yellow-400/50 transition-all hover-lift text-center glow-effect">
+                    <div class="text-4xl mb-2">😐</div>
+                    <div class="font-medium">Okay</div>
+                </button>
+                <button onclick="selectMood('struggling', '😔')" class="mood-btn glass-card p-6 smooth-corners border border-white/30 hover:border-orange-400/50 transition-all hover-lift text-center glow-effect">
+                    <div class="text-4xl mb-2">😔</div>
+                    <div class="font-medium">Struggling</div>
+                </button>
+                <button onclick="selectMood('crisis', '😰')" class="mood-btn glass-card p-6 smooth-corners border border-white/30 hover:border-red-400/50 transition-all hover-lift text-center glow-effect">
+                    <div class="text-4xl mb-2">😰</div>
+                    <div class="font-medium">Crisis</div>
+                </button>
+            </div>
+            
+            <div id="moodResponse" class="mt-8 p-6 rounded-xl bg-gray-50 hidden">
+                <div class="text-center">
+                    <div id="responseEmoji" class="text-6xl mb-4"></div>
+                    <div id="responseText" class="text-lg text-gray-700"></div>
+                    <div id="responseActions" class="mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Wellness Resources</h2>
+                <p class="text-xl text-gray-600">Everything you need to support your mental health journey</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 shadow-lg hover-lift">
+                    <div class="text-5xl mb-4">📚</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Study Stress</h3>
+                    <p class="text-gray-700 mb-6">Learn effective techniques to manage academic pressure and exam anxiety.</p>
+                    <button onclick="showResource('study')" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-purple-700 transition-all glow-effect">
+                        Explore Tips
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 shadow-lg hover-lift">
+                    <div class="text-5xl mb-4">💤</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Sleep Health</h3>
+                    <p class="text-gray-700 mb-6">Improve your sleep quality with proven strategies and habits.</p>
+                    <button onclick="showResource('sleep')" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-blue-700 transition-all glow-effect">
+                        Sleep Better
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 shadow-lg hover-lift">
+                    <div class="text-5xl mb-4">🤝</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Social Anxiety</h3>
+                    <p class="text-gray-700 mb-6">Build confidence and overcome social fears with practical exercises.</p>
+                    <button onclick="showResource('social')" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-green-700 transition-all glow-effect">
+                        Build Confidence
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 shadow-lg hover-lift">
+                    <div class="text-5xl mb-4">🏃‍♀</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Physical Wellness</h3>
+                    <p class="text-gray-700 mb-6">Connect your physical and mental health through movement and nutrition.</p>
+                    <button onclick="showResource('physical')" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-orange-700 transition-all glow-effect">
+                        Get Moving
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 shadow-lg hover-lift">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Financial Stress</h3>
+                    <p class="text-gray-700 mb-6">Manage money worries and build healthy financial habits as a student.</p>
+                    <button onclick="showResource('financial')" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-yellow-700 transition-all glow-effect">
+                        Money Tips
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 shadow-lg hover-lift">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Goal Setting</h3>
+                    <p class="text-gray-700 mb-6">Create achievable goals and build motivation for your future.</p>
+                    <button onclick="showResource('goals')" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-indigo-700 transition-all glow-effect">
+                        Set Goals
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tools -->
+    <section id="tools" class="py-16 bg-gradient-to-br from-white/70 to-indigo-50/50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Wellness Tools</h2>
+                <p class="text-xl text-gray-600">Interactive tools to support your daily mental health</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 hover-lift border border-blue-200/30">
+                    <div class="text-5xl mb-4 breathing-circle">🧘‍♀</div>
+                    <h3 class="text-2xl font-bold mb-4">Breathing Exercise</h3>
+                    <p class="text-gray-700 mb-6">Guided breathing to reduce anxiety and stress in just 2 minutes.</p>
+                    <button onclick="startBreathing()" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-blue-700 transition-all w-full glow-effect">
+                        Start Breathing
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 hover-lift border border-green-200/30">
+                    <div class="text-5xl mb-4">📝</div>
+                    <h3 class="text-2xl font-bold mb-4">Gratitude Journal</h3>
+                    <p class="text-gray-700 mb-6">Write down three things you're grateful for today.</p>
+                    <button onclick="openGratitude()" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-green-700 transition-all w-full glow-effect">
+                        Write Gratitude
+                    </button>
+                </div>
+                
+                <div class="glass-card p-8 hover-lift border border-purple-200/30">
+                    <div class="text-5xl mb-4">🎵</div>
+                    <h3 class="text-2xl font-bold mb-4">Mood Playlist</h3>
+                    <p class="text-gray-700 mb-6">Curated playlists to match and improve your current mood.</p>
+                    <button onclick="showPlaylists()" class="glass-card text-white px-6 py-3 smooth-corners hover:bg-purple-700 transition-all w-full glow-effect">
+                        Find Music
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="py-16 bg-gradient-to-br from-red-50 to-orange-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="text-6xl mb-6 wave">👋</div>
+            <h2 class="text-4xl font-bold text-gray-900 mb-6">You're Not Alone</h2>
+            <p class="text-xl text-gray-600 mb-8">
+                If you're in crisis or need immediate support, help is available 24/7
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-3">🚨 Crisis Hotline</h3>
+                    <p class="text-3xl font-bold text-red-600 mb-2">988</p>
+                    <p class="text-gray-700">24/7 Suicide & Crisis Lifeline</p>
+                </div>
+                
+                <div class="glass-card p-6 shadow-lg">
+                    <h3 class="text-xl font-bold mb-3">💬 Crisis Text Line</h3>
+                    <p class="text-lg font-bold text-blue-600 mb-2">Text HOME to 741741</p>
+                    <p class="text-gray-700">Free, 24/7 crisis support via text</p>
+                </div>
+            </div>
+            
+            <div class="glass-card p-8 shadow-lg">
+                <h3 class="text-2xl font-bold mb-4">Campus Resources</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-left">
+                    <div>
+                        <h4 class="font-semibold mb-2">🏥 Counseling Center</h4>
+                        <p class="text-sm text-gray-600">Free counseling services for all students</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">👥 Peer Support Groups</h4>
+                        <p class="text-sm text-gray-600">Connect with other students facing similar challenges</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">🎓 Academic Support</h4>
+                        <p class="text-sm text-gray-600">Help balancing mental health and academics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-bold mb-4">🌱 WellnessHub</div>
+                <p class="text-gray-400 mb-6">Supporting student mental health, one step at a time</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Contact Us</a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    This website provides general wellness information and is not a substitute for professional medical advice.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="glass-card p-8 max-w-2xl mx-4 max-h-96 overflow-y-auto border border-white/30">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modalTitle" class="text-2xl font-bold"></h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mood tracking functionality
+        function selectMood(mood, emoji) {
+            const responses = {
+                amazing: {
+                    text: "That's wonderful! Keep up the positive energy and maybe share some joy with others today.",
+                    actions: '<button onclick="showResource(\'goals\')" class="bg-green-600 text-white px-4 py-2 rounded-lg mr-2">Set New Goals</button><button onclick="openGratitude()" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Write Gratitude</button>'
+                },
+                good: {
+                    text: "Great to hear! This is a perfect time to build on your positive momentum.",
+                    actions: '<button onclick="startBreathing()" class="bg-blue-600 text-white px-4 py-2 rounded-lg mr-2">Mindful Moment</button><button onclick="showPlaylists()" class="bg-purple-600 text-white px-4 py-2 rounded-lg">Mood Music</button>'
+                },
+                okay: {
+                    text: "It's okay to have neutral days. Let's find something to lift your spirits a bit.",
+                    actions: '<button onclick="startBreathing()" class="bg-blue-600 text-white px-4 py-2 rounded-lg mr-2">Breathing Exercise</button><button onclick="showResource(\'physical\')" class="bg-orange-600 text-white px-4 py-2 rounded-lg">Get Moving</button>'
+                },
+                struggling: {
+                    text: "I'm sorry you're having a tough time. Remember, it's okay to not be okay. Let's find some support.",
+                    actions: '<button onclick="showResource(\'study\')" class="bg-purple-600 text-white px-4 py-2 rounded-lg mr-2">Stress Help</button><button onclick="showEmergencyHelp()" class="bg-red-600 text-white px-4 py-2 rounded-lg">Get Support</button>'
+                },
+                crisis: {
+                    text: "I'm concerned about you. Please reach out for immediate support - you don't have to go through this alone.",
+                    actions: '<button onclick="showEmergencyHelp()" class="bg-red-600 text-white px-4 py-2 rounded-lg mr-2">Emergency Help</button><button onclick="window.open(\'tel:988\')" class="bg-red-800 text-white px-4 py-2 rounded-lg">Call 988 Now</button>'
+                }
+            };
+
+            document.getElementById('responseEmoji').textContent = emoji;
+            document.getElementById('responseText').textContent = responses[mood].text;
+            document.getElementById('responseActions').innerHTML = responses[mood].actions;
+            document.getElementById('moodResponse').classList.remove('hidden');
+            
+            // Scroll to response
+            document.getElementById('moodResponse').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal functionality
+        function showModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        // Resource functions
+        function showResource(type) {
+            const resources = {
+                study: {
+                    title: "📚 Managing Study Stress",
+                    content: `
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">Quick Stress-Relief Techniques:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Take a 5-minute break every 25 minutes (Pomodoro Technique)</li>
+                                <li>Practice deep breathing before exams</li>
+                                <li>Break large tasks into smaller, manageable chunks</li>
+                                <li>Create a realistic study schedule</li>
+                                <li>Find a study buddy for accountability</li>
+                            </ul>
+                            <div class="bg-blue-50 p-4 rounded-lg mt-4">
+                                <p class="text-sm"><strong>Remember:</strong> Your worth isn't determined by your grades. Do your best, but be kind to yourself.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                sleep: {
+                    title: "💤 Better Sleep Habits",
+                    content: `
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">Sleep Hygiene Tips:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Keep a consistent sleep schedule, even on weekends</li>
+                                <li>Avoid screens 1 hour before bedtime</li>
+                                <li>Create a relaxing bedtime routine</li>
+                                <li>Keep your room cool, dark, and quiet</li>
+                                <li>Limit caffeine after 2 PM</li>
+                                <li>Try the 4-7-8 breathing technique for falling asleep</li>
+                            </ul>
+                            <div class="bg-purple-50 p-4 rounded-lg mt-4">
+                                <p class="text-sm"><strong>Goal:</strong> Aim for 7-9 hours of sleep per night for optimal mental health.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                social: {
+                    title: "🤝 Overcoming Social Anxiety",
+                    content: `
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">Building Social Confidence:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Start with small social interactions (smile, say hello)</li>
+                                <li>Practice active listening in conversations</li>
+                                <li>Join clubs or activities aligned with your interests</li>
+                                <li>Challenge negative self-talk</li>
+                                <li>Remember: most people are focused on themselves, not judging you</li>
+                                <li>Celebrate small social victories</li>
+                            </ul>
+                            <div class="bg-green-50 p-4 rounded-lg mt-4">
+                                <p class="text-sm"><strong>Tip:</strong> Quality over quantity - focus on building a few meaningful connections.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                physical: {
+                    title: "🏃‍♀ Physical Wellness for Mental Health",
+                    content: `
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">Movement & Nutrition:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Take a 10-minute walk between study sessions</li>
+                                <li>Try bodyweight exercises in your dorm room</li>
+                                <li>Eat regular, balanced meals</li>
+                                <li>Stay hydrated throughout the day</li>
+                                <li>Use campus recreation facilities</li>
+                                <li>Consider yoga or stretching for stress relief</li>
+                            </ul>
+                            <div class="bg-orange-50 p-4 rounded-lg mt-4">
+                                <p class="text-sm"><strong>Science:</strong> Just 20 minutes of exercise can boost mood for up to 12 hours!</p>
+                            </div>
+                        </div>
+                    `
+                },
+                financial: {
+                    title: "💰 Managing Financial Stress",
+                    content: `
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">Money Management Tips:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Create a simple budget using the 50/30/20 rule</li>
+                                <li>Look into campus food banks and resources</li>
+                                <li>Apply for financial aid and scholarships</li>
+                                <li>Consider part-time work-study opportunities</li>
+                                <li>Use student discounts whenever possible</li>
+                                <li>Talk to financial aid counselors about your concerns</li>
+                            </ul>
+                            <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+                                <p class="text-sm"><strong>Remember:</strong> Financial stress is temporary. Focus on your education as an investment in your future.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                goals: {
+                    title: "🎯 Setting Achievable Goals",
+                    content: `
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">SMART Goal Framework:</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li><strong>Specific:</strong> Define exactly what you want to achieve</li>
+                                <li><strong>Measurable:</strong> Include metrics to track progress</li>
+                                <li><strong>Achievable:</strong> Set realistic expectations</li>
+                                <li><strong>Relevant:</strong> Align with your values and priorities</li>
+                                <li><strong>Time-bound:</strong> Set deadlines for accountability</li>
+                            </ul>
+                            <div class="bg-indigo-50 p-4 rounded-lg mt-4">
+                                <p class="text-sm"><strong>Example:</strong> "I will study for 2 hours daily for my midterm exam over the next 2 weeks to improve my understanding of the material."</p>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            showModal(resources[type].title, resources[type].content);
+        }
+
+        // Wellness check function
+        function startWellnessCheck() {
+            showModal("🌟 Wellness Check", `
+                <div class="space-y-6">
+                    <p class="text-lg">Let's take a moment to check in with yourself. Rate how you're feeling in each area:</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block font-medium mb-2">Sleep Quality (1-10):</label>
+                            <input type="range" min="1" max="10" value="5" class="w-full" id="sleepRange">
+                            <div class="text-center text-sm text-gray-600 mt-1">Current: <span id="sleepValue">5</span></div>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-2">Stress Level (1-10):</label>
+                            <input type="range" min="1" max="10" value="5" class="w-full" id="stressRange">
+                            <div class="text-center text-sm text-gray-600 mt-1">Current: <span id="stressValue">5</span></div>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-2">Social Connection (1-10):</label>
+                            <input type="range" min="1" max="10" value="5" class="w-full" id="socialRange">
+                            <div class="text-center text-sm text-gray-600 mt-1">Current: <span id="socialValue">5</span></div>
+                        </div>
+                    </div>
+                    <button onclick="completeWellnessCheck()" class="bg-indigo-600 text-white px-6 py-3 rounded-lg w-full hover:bg-indigo-700 transition-colors">
+                        Get My Wellness Report
+                    </button>
+                </div>
+            `);
+            
+            // Add event listeners for range inputs
+            setTimeout(() => {
+                ['sleep', 'stress', 'social'].forEach(type => {
+                    const range = document.getElementById(type + 'Range');
+                    const value = document.getElementById(type + 'Value');
+                    range.addEventListener('input', () => {
+                        value.textContent = range.value;
+                    });
+                });
+            }, 100);
+        }
+
+        function completeWellnessCheck() {
+            const sleep = document.getElementById('sleepRange').value;
+            const stress = document.getElementById('stressRange').value;
+            const social = document.getElementById('socialRange').value;
+            
+            let recommendations = [];
+            
+            if (sleep < 6) recommendations.push("Consider improving your sleep routine");
+            if (stress > 7) recommendations.push("Try some stress-reduction techniques");
+            if (social < 5) recommendations.push("Look for opportunities to connect with others");
+            
+            const report = recommendations.length > 0 ? 
+                `<h4 class="font-semibold mb-2">Recommendations:</h4><ul class="list-disc list-inside space-y-1">${recommendations.map(r => <li>${r}</li>).join('')}</ul>` :
+                <p class="text-green-600 font-medium">Great job! You're doing well in all areas. Keep it up!</p>;
+            
+            showModal("📊 Your Wellness Report", `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600">${sleep}/10</div>
+                            <div class="text-sm">Sleep</div>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-lg">
+                            <div class="text-2xl font-bold text-red-600">${stress}/10</div>
+                            <div class="text-sm">Stress</div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600">${social}/10</div>
+                            <div class="text-sm">Social</div>
+                        </div>
+                    </div>
+                    ${report}
+                    <div class="mt-4 pt-4 border-t">
+                        <p class="text-sm text-gray-600">Remember to check in with yourself regularly. Your mental health matters!</p>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Emergency help function
+        function showEmergencyHelp() {
+            showModal("🚨 Emergency Support", `
+                <div class="space-y-6">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h4 class="font-bold text-red-800 mb-2">If you're in immediate danger:</h4>
+                        <p class="text-red-700">Call 911 or go to your nearest emergency room</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <h4 class="font-bold mb-2">Crisis Hotline</h4>
+                            <p class="text-2xl font-bold text-blue-600 mb-2">988</p>
+                            <p class="text-sm">24/7 Suicide & Crisis Lifeline</p>
+                            <button onclick="window.open('tel:988')" class="bg-blue-600 text-white px-4 py-2 rounded mt-2 hover:bg-blue-700">Call Now</button>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg text-center">
+                            <h4 class="font-bold mb-2">Crisis Text Line</h4>
+                            <p class="text-lg font-bold text-green-600 mb-2">Text HOME to 741741</p>
+                            <p class="text-sm">Free, confidential, 24/7</p>
+                            <button onclick="window.open('sms:741741?body=HOME')" class="bg-green-600 text-white px-4 py-2 rounded mt-2 hover:bg-green-700">Text Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">Campus Resources:</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Campus Counseling Center: Available during business hours</li>
+                            <li>• Campus Security: 24/7 emergency support</li>
+                            <li>• Resident Advisor: Available in your dorm</li>
+                            <li>• Student Health Services: Medical and mental health support</li>
+                        </ul>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Breathing exercise
+        function startBreathing() {
+            showModal("🧘‍♀ Breathing Exercise", `
+                <div class="text-center space-y-6">
+                    <div class="text-6xl breathing-circle" id="breathingCircle">⭕</div>
+                    <div>
+                        <h4 class="text-2xl font-bold mb-2" id="breathingInstruction">Get Ready</h4>
+                        <p class="text-gray-600" id="breathingDescription">We'll do a simple 4-7-8 breathing exercise</p>
+                    </div>
+                    <button onclick="runBreathingExercise()" id="breathingButton" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        Start Exercise
+                    </button>
+                    <div class="text-sm text-gray-500">
+                        This exercise helps activate your body's relaxation response
+                    </div>
+                </div>
+            `);
+        }
+
+        function runBreathingExercise() {
+            const instruction = document.getElementById('breathingInstruction');
+            const description = document.getElementById('breathingDescription');
+            const button = document.getElementById('breathingButton');
+            const circle = document.getElementById('breathingCircle');
+            
+            button.style.display = 'none';
+            
+            const phases = [
+                { text: "Inhale", desc: "Breathe in through your nose for 4 counts", duration: 4000, emoji: "🌬" },
+                { text: "Hold", desc: "Hold your breath for 7 counts", duration: 7000, emoji: "⏸" },
+                { text: "Exhale", desc: "Exhale through your mouth for 8 counts", duration: 8000, emoji: "💨" }
+            ];
+            
+            let currentPhase = 0;
+            let cycleCount = 0;
+            const totalCycles = 3;
+            
+            function nextPhase() {
+                if (cycleCount >= totalCycles) {
+                    instruction.textContent = "Complete! 🎉";
+                    description.textContent = "Great job! You should feel more relaxed now.";
+                    circle.textContent = "✨";
+                    button.textContent = "Do Another Round";
+                    button.style.display = 'block';
+                    button.onclick = runBreathingExercise;
+                    return;
+                }
+                
+                const phase = phases[currentPhase];
+                instruction.textContent = phase.text;
+                description.textContent = phase.desc;
+                circle.textContent = phase.emoji;
+                
+                setTimeout(() => {
+                    currentPhase++;
+                    if (currentPhase >= phases.length) {
+                        currentPhase = 0;
+                        cycleCount++;
+                    }
+                    nextPhase();
+                }, phase.duration);
+            }
+            
+            nextPhase();
+        }
+
+        // Gratitude journal
+        function openGratitude() {
+            showModal("📝 Gratitude Journal", `
+                <div class="space-y-6">
+                    <p class="text-lg">Write down three things you're grateful for today:</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block font-medium mb-2">1. I'm grateful for...</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg" rows="2" id="gratitude1" placeholder="Something that made you smile today"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-2">2. I'm grateful for...</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg" rows="2" id="gratitude2" placeholder="A person who supports you"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-2">3. I'm grateful for...</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg" rows="2" id="gratitude3" placeholder="An opportunity or experience"></textarea>
+                        </div>
+                    </div>
+                    <button onclick="saveGratitude()" class="bg-green-600 text-white px-6 py-3 rounded-lg w-full hover:bg-green-700 transition-colors">
+                        Save My Gratitude
+                    </button>
+                    <div class="text-sm text-gray-500 text-center">
+                        Regular gratitude practice can improve mood and overall well-being
+                    </div>
+                </div>
+            `);
+        }
+
+        function saveGratitude() {
+            const gratitude1 = document.getElementById('gratitude1').value;
+            const gratitude2 = document.getElementById('gratitude2').value;
+            const gratitude3 = document.getElementById('gratitude3').value;
+            
+            if (gratitude1 || gratitude2 || gratitude3) {
+                showModal("✨ Gratitude Saved", `
+                    <div class="text-center space-y-4">
+                        <div class="text-6xl">🙏</div>
+                        <h4 class="text-2xl font-bold">Thank you for sharing!</h4>
+                        <p class="text-gray-600">Your gratitude has been saved. Taking time to appreciate the good things in life is a powerful practice for mental wellness.</p>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="text-sm text-green-800">💡 <strong>Tip:</strong> Try to write in your gratitude journal daily, even if it's just one small thing.</p>
+                        </div>
+                        <button onclick="closeModal()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                            Continue
+                        </button>
+                    </div>
+                `);
+            } else {
+                alert("Please write at least one thing you're grateful for!");
+            }
+        }
+
+        // Mood playlists
+        function showPlaylists() {
+            showModal("🎵 Mood Playlists", `
+                <div class="space-y-6">
+                    <p class="text-lg">Choose a playlist that matches your current mood:</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="selectPlaylist('energize')" class="bg-orange-100 hover:bg-orange-200 p-4 rounded-lg text-left transition-colors">
+                            <div class="text-2xl mb-2">⚡</div>
+                            <div class="font-semibold">Energize</div>
+                            <div class="text-sm text-gray-600">Upbeat songs to boost your energy</div>
+                        </button>
+                        
+                        <button onclick="selectPlaylist('focus')" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-lg text-left transition-colors">
+                            <div class="text-2xl mb-2">🎯</div>
+                            <div class="font-semibold">Focus</div>
+                            <div class="text-sm text-gray-600">Instrumental music for concentration</div>
+                        </button>
+                        
+                        <button onclick="selectPlaylist('calm')" class="bg-green-100 hover:bg-green-200 p-4 rounded-lg text-left transition-colors">
+                            <div class="text-2xl mb-2">🌿</div>
+                            <div class="font-semibold">Calm</div>
+                            <div class="text-sm text-gray-600">Relaxing sounds for stress relief</div>
+                        </button>
+                        
+                        <button onclick="selectPlaylist('happy')" class="bg-yellow-100 hover:bg-yellow-200 p-4 rounded-lg text-left transition-colors">
+                            <div class="text-2xl mb-2">😊</div>
+                            <div class="font-semibold">Happy</div>
+                            <div class="text-sm text-gray-600">Feel-good songs to lift your spirits</div>
+                        </button>
+                    </div>
+                    <div class="text-sm text-gray-500 text-center">
+                        Music can be a powerful tool for emotional regulation and mood improvement
+                    </div>
+                </div>
+            `);
+        }
+
+        function selectPlaylist(type) {
+            const playlists = {
+                energize: {
+                    title: "⚡ Energize Playlist",
+                    description: "Perfect for workouts, cleaning, or when you need a boost!",
+                    songs: ["Can't Stop the Feeling - Justin Timberlake", "Uptown Funk - Bruno Mars", "Good as Hell - Lizzo", "Shake It Off - Taylor Swift", "Happy - Pharrell Williams"]
+                },
+                focus: {
+                    title: "🎯 Focus Playlist", 
+                    description: "Instrumental and ambient music to help you concentrate.",
+                    songs: ["Weightless - Marconi Union", "Clair de Lune - Debussy", "Gymnopédie No. 1 - Erik Satie", "Ambient Study Music", "Lo-fi Hip Hop Beats"]
+                },
+                calm: {
+                    title: "🌿 Calm Playlist",
+                    description: "Soothing sounds to help you relax and unwind.",
+                    songs: ["Breathe Me - Sia", "Mad World - Gary Jules", "The Night We Met - Lord Huron", "Holocene - Bon Iver", "River - Joni Mitchell"]
+                },
+                happy: {
+                    title: "😊 Happy Playlist",
+                    description: "Uplifting songs guaranteed to make you smile!",
+                    songs: ["Three Little Birds - Bob Marley", "Here Comes the Sun - The Beatles", "Walking on Sunshine - Katrina & The Waves", "I Can See Clearly Now - Johnny Nash", "Good Vibrations - The Beach Boys"]
+                }
+            };
+            
+            const playlist = playlists[type];
+            showModal(playlist.title, `
+                <div class="space-y-4">
+                    <p class="text-gray-600">${playlist.description}</p>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold mb-3">Sample Songs:</h4>
+                        <ul class="space-y-2">
+                            ${playlist.songs.map(song => <li class="flex items-center"><span class="text-purple-600 mr-2">♪</span>${song}</li>).join('')}
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-4">Open your preferred music app and search for these songs or similar playlists!</p>
+                        <button onclick="closeModal()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                            Got It!
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Add fade-in animation to elements as they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('section > div').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e57fe7c128a7e4',t:'MTc1Nzc0NDAxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
